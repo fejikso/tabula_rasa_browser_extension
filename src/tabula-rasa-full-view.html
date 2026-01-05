@@ -152,6 +152,14 @@
           >
             Tip
           </button>
+          <button
+            id="about-button"
+            type="button"
+            class="unified-button"
+            title="About Tabula Rasa"
+          >
+            About
+          </button>
         </div>
       </aside>
       <main>
@@ -285,6 +293,32 @@
       </button>
     </aside>
 
+    <aside
+      id="about-panel"
+      class="about hidden"
+      role="dialog"
+      aria-modal="false"
+      aria-label="About Tabula Rasa"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <p class="about-title">About Tabula Rasa</p>
+      <p class="about-copy">
+        <strong>Version:</strong> <span id="about-version"></span>
+      </p>
+      <p class="about-copy">
+        <a href="https://github.com/fejikso/tabula_rasa_browser_extension" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </p>
+      <button
+        id="about-close"
+        type="button"
+        class="secondary circle-close"
+        aria-label="Close dialog"
+      >
+        &#11199;
+      </button>
+    </aside>
+
     <template id="tab-item-template">
       <div class="tab-item" role="group">
         <label class="tab-checkbox">
@@ -309,4 +343,5 @@
     <script src="popup.js" type="module"></script>
   </body>
 </html>
+
 

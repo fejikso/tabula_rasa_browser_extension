@@ -9,6 +9,10 @@ const hotkeysCloseButton = document.getElementById("hotkeys-close");
 const tipButton = document.getElementById("tip-button");
 const tipPanel = document.getElementById("tip-panel");
 const tipCloseButton = document.getElementById("tip-close");
+const aboutButton = document.getElementById("about-button");
+const aboutPanel = document.getElementById("about-panel");
+const aboutCloseButton = document.getElementById("about-close");
+const aboutVersionElement = document.getElementById("about-version");
 const sortWindowButton = document.getElementById("sort-window");
 const sortRecentButton = document.getElementById("sort-recent");
 const sortOldestButton = document.getElementById("sort-oldest");
@@ -1201,6 +1205,18 @@ function setupPanel(button, panel, closeButton) {
 
 setupPanel(hotkeysButton, hotkeysPanel, hotkeysCloseButton);
 setupPanel(tipButton, tipPanel, tipCloseButton);
+setupPanel(aboutButton, aboutPanel, aboutCloseButton);
+
+// Set version in about panel
+if (aboutVersionElement) {
+  try {
+    const manifest = browser.runtime.getManifest();
+    aboutVersionElement.textContent = manifest.version || "Unknown";
+  } catch (error) {
+    console.error("Failed to get version:", error);
+    aboutVersionElement.textContent = "Unknown";
+  }
+}
 
 function updateSortButtonState() {
   if (!sortWindowButton || !sortRecentButton || !sortOldestButton) {

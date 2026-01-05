@@ -2,7 +2,15 @@
   "manifest_version": 3,
   "name": "Tabula Rasa",
   "description": "Review the open tabs in your current window, select the ones you no longer need, and close them in one click.",
-  "version": "1.1.2",
+  "version": "1.2.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabula-rasa@fejikso",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "action": {
     "default_title": "Tabula Rasa",
     "default_popup": "popup.html",

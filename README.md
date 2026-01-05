@@ -2,7 +2,7 @@
 
 A keyboard-first simple tab manager that lets you navigate, search, and close tabs instantly—all without touching your mouse.
 
-This extension can be found here: [addons.mozilla.org/en-US/firefox/addon/tabula-rasa](https://addons.mozilla.org/en-US/firefox/addon/tabula-rasa/)
+**Firefox:** [addons.mozilla.org/en-US/firefox/addon/tabula-rasa](https://addons.mozilla.org/en-US/firefox/addon/tabula-rasa/)
 
 ## **Quick Start**
 
@@ -23,7 +23,7 @@ Press **Alt+Shift+Period** (default, fully customizable) to launch, type to sear
 
 Once the tab list has focus (press **Enter** after searching), these shortcuts work:
 
-- **Alt+Shift+Period** — Launch Tabula Rasa (changeable via Options)
+- **Alt+Shift+Period** — Launch Tabula Rasa (changeable via Options in Firefox; set via `chrome://extensions/shortcuts` in Chrome)
 - **J/K** — Navigate down/up
 - **Ctrl/Cmd + J/K** — Jump to top/bottom of the list
 - **Enter** — Switch to focused tab (or open history item in new tab)
@@ -137,7 +137,7 @@ Space-separated terms use AND logic—all terms must match for a tab to be shown
 
 - **`history: term1 term2 url:github`** searches history for items containing "term1" AND "term2" AND "github" in the URL.
 
-## **��️ Views at a Glance**
+## **📱 Views at a Glance**
 
 Both views share the same filters and selections, ensuring a seamless experience when switching.
 
@@ -149,7 +149,7 @@ Both views share the same filters and selections, ensuring a seamless experience
 
 Access the **Options** panel (press **O** or click the button) to configure persistent preferences:
 
-- **Launch Hotkey:** Mix and match modifier dropdowns (Modifier 1: Ctrl/Alt/None, Modifier 2: Ctrl/Alt/Shift/None) with keys (Comma, Period, Backtick, Backslash, J, K, F6-F9). The default is **Alt+Shift+Period**, but you can quickly switch to favorites like **Ctrl+Shift+Comma** if they work better with your setup.
+- **Launch Hotkey:** In Firefox, mix and match modifier dropdowns (Modifier 1: Ctrl/Alt/None, Modifier 2: Ctrl/Alt/Shift/None) with keys (Comma, Period, Backtick, Backslash, J, K, F6-F9). The default is **Alt+Shift+Period**. In Chrome, set the shortcut via `chrome://extensions/shortcuts`.
 
 - **Default View:** Always open in the full-page layout.  
 
@@ -159,7 +159,25 @@ Access the **Options** panel (press **O** or click the button) to configure pers
 
 ### **Advanced Hotkey Configuration**
 
-If you need a key outside the provided dropdowns (for example using Meta or number keys), set a fully custom shortcut through Firefox's Add-ons UI under **Keyboard Shortcuts**.
+**Firefox:** If you need a key outside the provided dropdowns (for example using Meta or number keys), set a fully custom shortcut through Firefox's Add-ons UI under **Keyboard Shortcuts**.
+
+**Chrome:** Chrome manages shortcuts centrally. After installing, open `chrome://extensions/shortcuts` to assign your preferred launch shortcut.
+
+## **📥 Installation**
+
+### **Firefox**
+
+1. Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tabula-rasa/)
+2. Or build from source: Run `node build.js`, then load `build/firefox/` as a temporary add-on via `about:debugging`
+
+### **Chrome**
+
+1. Build from source: Run `node build.js` to generate the Chrome build
+2. Open `chrome://extensions`, enable **Developer Mode**
+3. Click **Load unpacked** and select the `build/chrome/` directory
+4. After installing, open `chrome://extensions/shortcuts` and assign your preferred shortcut
+
+**Note:** Chrome does not allow extensions to edit the `_execute_action` shortcut programmatically, so you must set it manually via the shortcuts page.
 
 ## **📜 History**
 
@@ -174,22 +192,6 @@ If this tool helps streamline your workflow and you appreciate the dedicated eff
 You can contribute a tip or send a message via the in-app Tip button or directly at:  
 
 [buymeacoffee.com/fejikso](https://buymeacoffee.com/fejikso).
-
-## Chrome Build
-
-The repository now ships a Chrome-compatible variant inside the `chrome/` directory. It mirrors the Firefox build, but Chrome does not allow extensions to edit the `_execute_action` shortcut programmatically.
-
-### Install in Chrome
-
-- Open `chrome://extensions`, enable **Developer Mode**, and click **Load unpacked**.
-- Select the `/mnt/projects/firefox_tabularasa/chrome/` folder (or the equivalent path on your machine).
-- After installing, open `chrome://extensions/shortcuts` to assign a launch shortcut for Tabula Rasa.
-
-### Quick smoke test
-
-- Launch from the toolbar, confirm search/filter works, and close a few tabs.
-- Press **F** from the popup to open the full page view and verify layout toggles plus batch-close workflows.
-- Run a `history:` search and delete an entry to confirm history access.
 
 ## **📄 License**
 

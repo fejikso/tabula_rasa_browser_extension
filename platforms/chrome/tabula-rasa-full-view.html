@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tabula Rasa</title>
+    <title>Tabula Rasa – Full View</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
-  <body>
+  <body class="layout-full orientation-horizontal">
     <header>
       <div class="header-row">
         <div class="brand">
@@ -18,7 +18,6 @@
           type="button"
           class="icon-button"
           aria-label="Open full page view"
-          title="Open full view (F)"
         >
           <svg
             width="16"
@@ -33,7 +32,7 @@
             />
           </svg>
         </button>
-      </div>      
+      </div>
       <div class="search-wrapper">
         <svg
           width="16"
@@ -53,7 +52,6 @@
             id="search-tabs"
             type="search"
             placeholder="Search. Press ENTER when done, ESC to clear"
-            title="Hotkey: press S to focus search"
             autocomplete="off"
             spellcheck="false"
             inputmode="search"
@@ -70,51 +68,18 @@
         </button>
       </div>
     </header>
-    <main>
-      <div class="controls-bar">
-        <div class="sort-controls" role="group" aria-label="Sort tabs">
-          <div class="control-block">
-            <button
-              id="toggle-pinned"
-              type="button"
-              class="unified-button unified-button--toggle unified-button--active"
-              aria-pressed="true"
-              title="Hide or show pinned tabs (P)"
-            >
+    <div class="full-view">
+      <aside class="sidebar-panel">
+        <div class="button-row button-row-misc1">
+          <button
+            id="toggle-pinned"
+            type="button"
+            class="unified-button unified-button--toggle"
+            aria-pressed="true"
+            title="Hide or show pinned tabs (P)"
+          >
             Hide pins
-            </button>
-          </div>
-          <div class="ordering-group control-block" aria-label="Sort by">
-            <span class="ordering-title">Sort by</span>
-            <div class="ordering-buttons">
-              <button
-                id="sort-window"
-                type="button"
-                class="unified-button unified-button--active"
-                title="Sort by how tabs are loaded in the browser (Hotkey:1)"
-              >
-                Browser
-              </button>
-              <button
-                id="sort-recent"
-                type="button"
-                class="unified-button"
-                title="Most recent accessed tabs (Hotkey:2)"
-              >
-                Newest
-              </button>
-              <button
-                id="sort-oldest"
-                type="button"
-                class="unified-button"
-                title="Most ancient tabs by access time (Hotkey:3)"
-              >
-                Oldest
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="selection-controls control-block">
+          </button>
           <button
             id="select-visible"
             type="button"
@@ -123,42 +88,88 @@
           >
             Select all
           </button>
+          <button
+            id="close-selected"
+            type="button"
+            class="unified-button unified-button--primary"
+            disabled
+            title="Close selected tabs (Ctrl/Cmd + Enter)"
+          >
+            Close selected
+          </button>
         </div>
-      </div>
-      <p id="search-label" class="muted hidden" style="font-size: 12px; margin: 0; padding: 4px 0;"></p>
-      <section id="tab-container" aria-live="polite"></section>
-      <p id="empty-state" class="muted hidden">No tabs to show.</p>
-    </main>
-    <footer class="popup-footer">
-      <button
-        id="close-selected"
-        type="button"
-        class="unified-button unified-button--primary"
-        title="Close selected (Ctrl/Cmd + Enter)"
-        disabled
-      >
-        Close selected
-      </button>
-      <button
-        id="hotkeys-button"
-        type="button"
-        class="unified-button"
-        title="Open hotkey help (?)"
-      >
-        Hotkeys
-      </button>
-      <button
-        id="options-button"
-        type="button"
-        class="unified-button"
-        title="Open options (O)"
-      >
-        Options
-      </button>
-      <button id="tip-button" type="button" class="unified-button" title="Support the author">
-        Tip
-      </button>
-    </footer>
+        <div class="button-row button-row-ordering" role="group" aria-label="Sort tabs">
+          <span class="ordering-title">Order by</span>
+          <div class="ordering-buttons">
+            <button
+              id="sort-window"
+              type="button"
+              class="unified-button unified-button--active"
+              title="Sort by how tabs are loaded in the browser (Hotkey:1)"
+            >
+              Browser
+            </button>
+            <button
+              id="sort-recent"
+              type="button"
+              class="unified-button"
+              title="Most recent accessed tabs (Hotkey:2)"
+            >
+              Newest
+            </button>
+            <button
+              id="sort-oldest"
+              type="button"
+              class="unified-button"
+              title="Most ancient tabs by access time (Hotkey:3)"
+            >
+              Oldest
+            </button>
+          </div>
+        </div>
+        <div class="button-row button-row-misc2">
+          <button
+            id="hotkeys-button"
+            type="button"
+            class="unified-button"
+            title="Open hotkey help (?)"
+          >
+            Hotkeys
+          </button>
+          <button
+            id="options-button"
+            type="button"
+            class="unified-button"
+            title="Open options (O)"
+          >
+            Options
+          </button>
+          <button
+            id="tip-button"
+            type="button"
+            class="unified-button"
+            title="Support the author"
+          >
+            Tip
+          </button>
+          <button
+            id="about-button"
+            type="button"
+            class="unified-button"
+            title="About Tabula Rasa"
+          >
+            About
+          </button>
+        </div>
+      </aside>
+      <main>
+        <div class="tab-scroll">
+          <p id="search-label" class="muted hidden" style="font-size: 12px; margin: 0; padding: 4px 0;"></p>
+          <section id="tab-container" aria-live="polite"></section>
+        </div>
+        <p id="empty-state" class="muted hidden">No tabs to show.</p>
+      </main>
+    </div>
 
     <aside
       id="hotkeys-panel"
@@ -174,10 +185,7 @@
         While the search box has focus, letter shortcuts type into it. Press Enter once to move focus to the tab list so these hotkeys work.
       </p>
       <ul class="about-list">
-        <li>
-          <kbd id="launch-hotkey-display">Alt+Shift+Period</kbd>
-          opens Tabula Rasa from any page.
-        </li>
+        <li><kbd id="launch-hotkey-display">Alt+Shift+Period</kbd> opens Tabula Rasa from any page.</li>
         <li><kbd>S</kbd> focuses the search box; <kbd>Esc</kbd> clears it.</li>
         <li><kbd>J</kbd> moves down the list, <kbd>K</kbd> moves up.</li>
         <li><kbd>Ctrl</kbd>+<kbd>J</kbd> (or <kbd>⌘</kbd>+<kbd>J</kbd>) jumps to the top; <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>⌘</kbd>+<kbd>K</kbd>) jumps to the bottom.</li>
@@ -198,7 +206,7 @@
         <li><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> switch between window, recent, and oldest sorting.</li>
         <li><kbd>L</kbd> toggles between horizontal and vertical layouts.</li>
         <li><kbd>F</kbd> opens the full-page view (popup only).</li>
-        <li><kbd>Q</kbd> closes Tabula Rasa.</li>
+        <li><kbd>Q</kbd> closes the full-page view tab.</li>
       </ul>
       <p class="about-copy">Use the Hide pins toggle to reveal pinned tabs when needed.</p>
       <p class="about-title" style="margin-top: 24px;">Advanced Search Features</p>
@@ -241,7 +249,7 @@
       tabindex="-1"
       aria-hidden="true"
     >
-      <p class="about-title">Supporting Tabula Rasa</p>
+      <p class="about-title">Supporting the Author</p>
       <p class="about-copy">
         Tabula Rasa was created and is maintained by the developer as a project during personal free time.
       </p>
@@ -285,13 +293,38 @@
       </button>
     </aside>
 
+    <aside
+      id="about-panel"
+      class="about hidden"
+      role="dialog"
+      aria-modal="false"
+      aria-label="About Tabula Rasa"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <p class="about-title">About Tabula Rasa</p>
+      <p class="about-copy">
+        <strong>Version:</strong> <span id="about-version"></span>
+      </p>
+      <p class="about-copy">
+        <a href="https://github.com/fejikso/tabula_rasa_browser_extension" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </p>
+      <button
+        id="about-close"
+        type="button"
+        class="secondary circle-close"
+        aria-label="Close dialog"
+      >
+        &#11199;
+      </button>
+    </aside>
+
     <template id="tab-item-template">
       <div class="tab-item" role="group">
         <label class="tab-checkbox">
           <input type="checkbox" class="tab-toggle" aria-label="Select tab to close" />
         </label>
         <div class="tab-content">
-          <img class="tab-favicon" src="" alt="" style="display: none;" />
           <button type="button" class="tab-title"></button>
           <span class="tab-url" aria-hidden="true"></span>
           <span class="tab-last-accessed" aria-hidden="true"></span>
@@ -311,4 +344,5 @@
     <script src="popup.js" type="module"></script>
   </body>
 </html>
+
 
